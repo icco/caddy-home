@@ -60,6 +60,8 @@
 					"Sabnzbd" /sabnzbd/ icon "las la-download"
 					"SlSkD" /slskd/ icon "las la-file-audio"
 					"Sonarr" /sonarr/ icon "las la-tv"
+					"Sportarr" /sportarr/ icon "las la-futbol"
+					"Tracearr" /tracearr/ icon "las la-stream"
 				}
 			}
 		}
@@ -100,6 +102,16 @@ newyork.welch.io {
 	route /sonarr/* {
 		authorize with mypolicy
 		reverse_proxy rope.local:8989
+	}
+
+	route /sportarr/* {
+		authorize with mypolicy
+		reverse_proxy rope.local:1867
+	}
+
+	route /tracearr/* {
+		authorize with mypolicy
+		reverse_proxy rope.local:3004
 	}
 
 	route /lidarr/* {
