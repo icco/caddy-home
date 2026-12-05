@@ -10,6 +10,7 @@
 
 	# https://zerossl.com/documentation/acme/
 	acme_ca https://acme.zerossl.com/v2/DV90
+	key_type rsa4096
 
 	log default {
 		output stdout
