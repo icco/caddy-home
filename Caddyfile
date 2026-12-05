@@ -77,7 +77,14 @@
 	}
 }
 
+(pq) {
+	tls {
+		curves x25519mlkem768 secp384r1
+	}
+}
+
 newyork.welch.io {
+	import pq
 	log
 
 	route /auth* {
@@ -221,6 +228,7 @@ newyork.welch.io {
 }
 
 romm.welch.io {
+	import pq
 	log
 	encode zstd gzip
 
