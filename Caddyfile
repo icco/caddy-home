@@ -82,6 +82,19 @@
 	tls {
 		curves x25519mlkem768 secp384r1
 	}
+
+	# hello serves captive-portal style checks that must stay reachable over plain HTTP.
+	@hsts not host hello.natwelch.com welch.io www.welch.io
+	header @hsts ?Strict-Transport-Security "max-age=31536000"
+
+	header {
+		?X-Content-Type-Options nosniff
+		?X-Frame-Options DENY
+		?Referrer-Policy strict-origin-when-cross-origin
+		?Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+		-X-Powered-By
+	}
 }
 
 newyork.welch.io {
